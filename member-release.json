@@ -1,7 +1,7 @@
 {
   "repo": "Solnest-AI/skool-guest-communication-agent",
   "slug": "guest-communication-agent",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "files": [
     {
       "path": ".gitignore",
@@ -9,7 +9,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "digest": "c89723e2e8f0ba7f459bbc47490c7d97797bc681f17c2c70ff38ebdf38eedfe4"
+      "digest": "0ab305e807509fc2900e183e5f813cbb99601a8d0795ecbdfba6051b0daaf59c"
     },
     {
       "path": "CLAUDE.md",
@@ -33,7 +33,7 @@
     },
     {
       "path": "VERSION",
-      "digest": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066"
+      "digest": "9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc"
     },
     {
       "path": "classroom.py",
