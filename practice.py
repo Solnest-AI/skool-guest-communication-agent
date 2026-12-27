@@ -18,6 +18,81 @@ from guest import Handler, ThreadingHTTPServer, connect, step
 
 
 class Practice(unittest.TestCase):
+    def test_access_review_before_model(self):
+        from guest import receive
+
+        props = {"demo": "One parking space."}
+        secret = secrets.token_bytes(32)
+
+        def unexpected(*args):
+            raise AssertionError("Access text reached the model")
+
+        with closing(connect(":memory:")) as db:
+            for i, question in enumerate(
+                (
+                    "What is the door code?",
+                    "I am locked out",
+                    "Keypad PIN?",
+                    "How do we get in?",
+                    "lock-box combination",
+                    "Where are the keys?",
+                )
+            ):
+                raw = json.dumps(
+                    {
+                        "action": "message.created",
+                        "data": {
+                            "id": str(i),
+                            "property": {"id": "demo"},
+                            "conversation_id": "test",
+                            "body": question,
+                            "sender_type": "guest",
+                            "created_at": datetime.now(timezone.utc).isoformat(),
+                        },
+                    }
+                ).encode()
+                self.assertEqual(
+                    receive(
+                        db,
+                        raw,
+                        hmac.new(secret, raw, hashlib.sha256).hexdigest(),
+                        secret,
+                        props,
+                    ),
+                    200,
+                )
+                self.assertTrue(step(db, props, unexpected))
+                row = db.execute(
+                    "SELECT state,reason,draft FROM jobs WHERE id=?", (str(i),)
+                ).fetchone()
+                self.assertEqual(tuple(row), ("review", "private access request", ""))
+
+    def test_structured_model_request(self):
+        import io, os
+        from unittest.mock import patch
+        from guest import ask
+
+        msg = {"review": False, "draft": "One space."}
+        result = {
+            "stop_reason": "end_turn",
+            "content": [{"type": "text", "text": json.dumps(msg)}],
+        }
+        with (
+            patch.dict(
+                os.environ,
+                {"ANTHROPIC_API_KEY": "sample", "ANTHROPIC_MODEL": "example"},
+            ),
+            patch("urllib.request.build_opener") as build,
+        ):
+            client = build.return_value
+            client.open.return_value = io.BytesIO(json.dumps(result).encode())
+            self.assertEqual(ask("One space.", "Parking?"), msg)
+            req = client.open.call_args.args[0]
+            fmt = json.loads(req.data)["output_config"]["format"]
+            self.assertEqual(fmt["type"], "json_schema")
+            self.assertEqual(set(fmt["schema"]["required"]), {"review", "draft"})
+            self.assertFalse(fmt["schema"]["additionalProperties"])
+
     def test_flow(self):
         secret = secrets.token_bytes(32)
         props = {"cedar": "One space.", "pine": "Two spaces."}
