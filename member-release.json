@@ -1,0 +1,63 @@
+{
+  "repo": "Solnest-AI/skool-guest-communication-agent",
+  "slug": "guest-communication-agent",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "digest": "8bfe0898b59a8c2904a3feaa80b8e7c1464f8ee6c61bd326669a5a7f0b9513ea"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "digest": "1be26dc2609c952d0e6530d962ac370e76ddb1db510f6da9bda05f0ba3253eac"
+    },
+    {
+      "path": "CLAUDE.md",
+      "digest": "2b5e0946306f6f5bfe57655d376f239d83ea243faba856d267a76014b3efd8e5"
+    },
+    {
+      "path": "README.md",
+      "digest": "e5bb6a7859c129b0b66fd08b2b997182b058754346c0af5de2e3a7a0be0a7b99"
+    },
+    {
+      "path": "SKILL.md",
+      "digest": "55322390a7f91af072f9d504b26037623e478de9164da2780fcf14ad8e96e2cf"
+    },
+    {
+      "path": "START HERE.md",
+      "digest": "f252021e3b0e09615f9056a9f448c184fa9ac1376e28fb9d8263b6b10bdd6971"
+    },
+    {
+      "path": "UPDATE.md",
+      "digest": "92e53b2a6bd45c428660b94438c6a0deeca2ca1262f3d1a46c0d83702e404e63"
+    },
+    {
+      "path": "VERSION",
+      "digest": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    },
+    {
+      "path": "classroom.py",
+      "digest": "a83d305c6ea708110c3c6e90abc6663b77bdc2d5172645c4d24368c22fa20b1e"
+    },
+    {
+      "path": "guest.py",
+      "digest": "e7c502f2b46981306ae163de3b6ced804cbd42fa0c4acc5a1c3b625994987a16"
+    },
+    {
+      "path": "practice.py",
+      "digest": "ce07c8266cead3f9fcb18ff7cfc536c2d5cc94c719e1e50b47a2def1299c2684"
+    },
+    {
+      "path": "properties.example.json",
+      "digest": "c05ead2aa182c16839371a9e0c5778854564a12d7f82950c67de146bdc33f778"
+    },
+    {
+      "path": "scripts/solnest_autoupdate.py",
+      "digest": "4dd30089ac3eb037b522eff2393e312f0eba1b2363bffc456edf8484c1c62466"
+    },
+    {
+      "path": "setup_member.py",
+      "digest": "801d9e20be68ec81d116384eba07ec7d0b229c4cfbf53963d68ef8041ed7a0c4"
+    }
+  ]
+}
